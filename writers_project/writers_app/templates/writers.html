@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Писатели</title>
+</head>
+<body>
+    <h1>Писатели</h1>
+
+    <nav>
+        <a href="/">Главная</a> |
+        <a href="/writers">Писатели</a> |
+        <a href="/books">Топ книг</a>
+    </nav>
+
+    <hr>
+
+    <h2>Список писателей:</h2>
+
+    <table border="1">
+        <tr>
+            <th>Имя</th>
+            <th>Годы жизни</th>
+            <th>Страна</th>
+        </tr>
+        {% for writer in writers %}
+        <tr>
+            <td>{{ writer.fullname }}</td>
+            <td>{{ writer.birth_year }}{% if writer.death_year %} - {{ writer.death_year }}{% endif %}</td>
+            <td>{{ writer.country }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">Нет данных о писателях</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
